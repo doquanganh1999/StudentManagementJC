@@ -3,37 +3,68 @@ package com.github;
 import java.util.ArrayList;
 
 public class ScoreList {
-    ArrayList<Score> list;
-
+    private ArrayList<Score> list;
+    
     public ScoreList() {
         list = new ArrayList<>();
     }
 
-    public ScoreList(ArrayList<Score> list) {
-        this.list = list;
+    public boolean addAttendance(Score score){
+        if(!score.getType().equals("Attendance")) return false;
+        list.add(score);
+        return true;
     }
     
-    public boolean addNormal(Score score){
-        if(!score.getType().equals("Normal")) return false;
+    public boolean addMidCourse(Score score){
+        if(!score.getType().equals("MidCourse")) return false;
         list.add(score);
         return true;
     }
 
-    public boolean addMidSemester(Score score){
-        if(!score.getType().equals("MidSemester")) return false;
+    public boolean addEndCourse(Score score){
+        if(!score.getType().equals("EndCourse")) return false;
         list.add(score);
         return true;
     }
 
-    public boolean addEndSemester(Score score){
-        if(!score.getType().equals("EndSemester")) return false;
-        list.add(score);
-        return true;
+    public double getAttendance(){
+        double sum = 0.0;
+        int cnt = 0;
+        for (Score score : list) {
+            if(score.getType().equals("Attendance")){
+                sum += score.getScore();
+            }
+        }
+        return sum/cnt;
     }
 
-    public boolean addEndYear(Score score){
-        if(!score.getType().equals("EndYear")) return false;
-        list.add(score);
-        return true;
+    public double getMidCourse(){
+        double sum = 0.0;
+        int cnt = 0;
+        for (Score score : list) {
+            if(score.getType().equals("MidCourse")){
+                sum += score.getScore();
+            }
+        }
+        return sum/cnt;
+    }
+
+    public double getEndCourse(){
+        double sum = 0.0;
+        int cnt = 0;
+        for (Score score : list) {
+            if(score.getType().equals("EndCourse")){
+                sum += score.getScore();
+            }
+        }
+        return sum/cnt;
+    }
+
+    public ArrayList<Score> getList() {
+        return list;
+    }
+
+    public void setList(ArrayList<Score> list) {
+        this.list = list;
     }
 }

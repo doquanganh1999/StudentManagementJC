@@ -2,20 +2,20 @@ package com.github;
 
 public class Score {
     private String type;
-    private int score;
+    private double score;
     public String getType() {
         return type;
     }
     public void setType(String type) {
         this.type = type;
     }
-    public int getScore() {
+    public double getScore() {
         return score;
     }
-    public void setScore(int score) {
+    public void setScore(double score) {
         this.score = score;
     }
-    public Score(String type, int score) {
+    public Score(String type, double score) {
         this.type = type;
         this.score = score;
     }
